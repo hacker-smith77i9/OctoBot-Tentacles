@@ -32,6 +32,7 @@ PORT = 5555
 
 
 async def _init_bot():
+    # import here to prevent web interface import issues
     from octobot.octobot import OctoBot
     from octobot.constants import TENTACLES_SETUP_CONFIG_KEY
     from octobot.producers.evaluator_producer import EvaluatorProducer
