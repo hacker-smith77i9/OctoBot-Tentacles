@@ -17,9 +17,11 @@
 from flask import render_template
 
 from tentacles.Services.Interfaces.web_interface import server_instance, get_logs, flush_errors_count
+from tentacles.Services.Interfaces.web_interface.login.web_login_manager import login_required_when_activated
 
 
 @server_instance.route("/logs")
+@login_required_when_activated
 def logs():
     flush_errors_count()
     return render_template("logs.html",
