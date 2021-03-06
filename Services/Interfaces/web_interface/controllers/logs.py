@@ -13,11 +13,13 @@
 #
 #  You should have received a copy of the GNU Lesser General Public
 #  License along with this library.
-
 import flask
+import os
 
 import tentacles.Services.Interfaces.web_interface as web_interface
 import tentacles.Services.Interfaces.web_interface.login as login
+import tentacles.Services.Interfaces.web_interface.models as models
+import tentacles.Services.Interfaces.web_interface.flask_util as flask_util
 
 
 @web_interface.server_instance.route("/logs")
@@ -26,3 +28,11 @@ def logs():
     web_interface.flush_errors_count()
     return flask.render_template("logs.html",
                                  logs=web_interface.get_logs())
+
+
+@web_interface.server_instance.route("/export_logs")
+@login.login_required_when_activated
+def export_logs():
+    temp_file = os.path.abspath("exported_logs")
+    file_path = models.export_logs(temp_file)
+    return flask_util.send_and_remove_file(file_path, "logs_export.zip")
