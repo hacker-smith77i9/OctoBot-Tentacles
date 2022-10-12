@@ -32,7 +32,7 @@ class GateIO(exchanges.SpotCCXTExchange):
         return await super().get_open_orders(symbol=symbol,
                                              since=since,
                                              limit=min(self.ORDERS_LIMIT, limit) 
-                                                    if limit is not None else None,
+                                                   if limit is not None else None,
                                              **kwargs)
 
     def get_market_status(self, symbol, price_example=None, with_fixer=True):
